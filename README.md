@@ -15,3 +15,20 @@
 ```powershell
 cd C:\Users\Asus Zenbook\Documents\GitHub\mmqr_mall\backend\demo\demo
 .\mvnw.cmd clean spring-boot:run
+
+## 3. API Endpoints
+
+### Create Order (`POST /api/orders`)
+- **URL:** `http://localhost:8080/api/orders`
+- **Method:** `POST`
+- **Request Body:**
+```json
+{
+  "productId": 1,
+  "amountMmk": 15000,
+  "email": "test@example.com",
+  "country": "Myanmar",
+  "termsAccepted": true
+  ```
+  - **Response (`201 Created`):** Returns the saved `CustomerOrder` JSON object (`id`, `product`, `amountMmk`, `email`, `country`, `termsAccepted`, `status`, `createdAt`).
+}

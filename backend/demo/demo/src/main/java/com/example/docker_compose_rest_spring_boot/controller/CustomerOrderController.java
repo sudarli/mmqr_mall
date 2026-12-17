@@ -6,6 +6,7 @@ import com.example.docker_compose_rest_spring_boot.service.CustomerOrderService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -26,5 +27,12 @@ public class CustomerOrderController {
     public ResponseEntity<CustomerOrder> createOrder(@RequestBody OrderCreateRequest request) {
         CustomerOrder saved = customerOrderService.createOrder(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(saved);
+    }
+
+    @ExceptionHandler(IllegalArgumentException.class)
+    public ResponseEntity<String> handleIllegalArgument(IllegalArgumentException ex) {
+        return ResponseEntity
+                .badRequest()
+                .body(ex.getMessage());
     }
 }

@@ -30,6 +30,12 @@ public class CustomerOrderService {
         if (request.getEmail() == null || request.getEmail().trim().isEmpty()) {
             throw new IllegalArgumentException("email is required");
         }
+
+        String trimmedEmail = request.getEmail().trim();
+        if (!trimmedEmail.matches("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$")) {
+            throw new IllegalArgumentException("email format is invalid");
+        }
+
         if (request.getCountry() == null || request.getCountry().trim().isEmpty()) {
             throw new IllegalArgumentException("country is required");
         }
@@ -43,13 +49,17 @@ public class CustomerOrderService {
         Product product = productRepository.findById(request.getProductId())
                 .orElseThrow(() -> new IllegalArgumentException("Product not found: " + request.getProductId()));
 
+        if (!Boolean.TRUE.equals(product.getInStock())) {
+            throw new IllegalArgumentException("Product is out of stock");
+        }
+
         CustomerOrder order = new CustomerOrder();
         order.setProduct(product);
         order.setAmountMmk(request.getAmountMmk());
-        order.setEmail(request.getEmail().trim());
+        order.setEmail(trimmedEmail);
         order.setCountry(request.getCountry().trim());
         order.setTermsAccepted(request.getTermsAccepted());
-        order.setStatus("PENDING");
+        order.setStatus("DRAFT");
         order.setCreatedAt(LocalDateTime.now());
 
         return customerOrderRepository.save(order);

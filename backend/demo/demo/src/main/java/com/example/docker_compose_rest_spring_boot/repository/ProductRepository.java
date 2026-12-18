@@ -1,4 +1,3 @@
-
 package com.example.docker_compose_rest_spring_boot.repository;
 
 import com.example.docker_compose_rest_spring_boot.entity.Product;
@@ -14,8 +13,9 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
            "WHERE (:categoryId IS NULL OR c.id = :categoryId) " +
            "AND (:keyword IS NULL OR TRIM(:keyword) = '' " +
            "     OR LOWER(p.name) LIKE LOWER(CONCAT('%', :keyword, '%')) " +
+           "     OR LOWER(p.description) LIKE LOWER(CONCAT('%', :keyword, '%')) " +
            "     OR LOWER(c.name) LIKE LOWER(CONCAT('%', :keyword, '%'))) " +
            "ORDER BY p.id ASC")
     List<Product> searchProducts(@Param("categoryId") Long categoryId,
-                                 @Param("keyword") String keyword);
+                               @Param("keyword") String keyword);
 }

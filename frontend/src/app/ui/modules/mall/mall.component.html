@@ -1,0 +1,82 @@
+<div class="mall">
+  <header class="mall-header">
+    <div class="logo">MMQR Mall</div>
+    <p class="subtitle">Game Pin &amp; Mahar Pin — pay with MMQR</p>
+  </header>
+
+  <div class="load-offers">
+    <h2>LOAD OFFERS</h2>
+  </div>
+
+  <div class="search-bar">
+    <input
+      type="text"
+      [(ngModel)]="search"
+      (keyup.enter)="onSearch()"
+      placeholder="Search products, e.g. PUBG, Mahar Pin..."
+      aria-label="Search products"
+    />
+    <button (click)="onSearch()">Search</button>
+  </div>
+
+  <section class="category" *ngIf="gamePins.length">
+    <h2>Game Pin</h2>
+    <div class="grid">
+      <div class="card" *ngFor="let p of gamePins">
+        <div class="card-img-wrapper">
+          <img [src]="p.image" [alt]="p.name" class="card-img" />
+          <div class="out-of-stock-overlay" *ngIf="!p.inStock">
+            <span class="pill">Sorry! It seems I'm out of stock</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <h3>{{ p.name }}</h3>
+          <p class="desc">{{ p.description }}</p>
+          <p class="price">{{ p.priceMmk | mmk }}</p>
+          <div class="card-actions">
+            <button
+              class="buy"
+              [disabled]="!p.inStock"
+              (click)="buyNow(p)"
+            >
+              Buy Now
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="category" *ngIf="maharPins.length">
+    <h2>Mahar Pin</h2>
+    <div class="grid">
+      <div class="card" *ngFor="let p of maharPins">
+        <div class="card-img-wrapper mahar">
+          <img [src]="p.image" [alt]="p.name" class="card-img" />
+          <div class="out-of-stock-overlay" *ngIf="!p.inStock">
+            <span class="pill">Sorry! It seems I'm out of stock</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <h3>{{ p.name }}</h3>
+          <p class="desc">{{ p.description }}</p>
+          <p class="price">{{ p.priceMmk | mmk }}</p>
+          <div class="card-actions">
+            <button
+              class="buy"
+              [disabled]="!p.inStock"
+              (click)="buyNow(p)"
+            >
+              Buy Now
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <p class="empty" *ngIf="loadError">{{ loadError }}</p>
+  <p class="empty" *ngIf="!loadError && !gamePins.length && !maharPins.length">
+    No products match your search.
+  </p>
+</div>

@@ -1,0 +1,14 @@
+com\mmqr\mall\api\CatalogController.class
+com\mmqr\mall\service\CatalogService.class
+com\mmqr\mall\repository\CustomerOrderRepository.class
+com\mmqr\mall\repository\CategoryRepository.class
+com\mmqr\mall\entity\Category.class
+com\mmqr\mall\config\CorsConfig.class
+com\mmqr\mall\api\OrderController.class
+com\mmqr\mall\repository\ProductRepository.class
+com\mmqr\mall\dto\ProductResponse.class
+com\mmqr\mall\MallApplication.class
+com\mmqr\mall\dto\CreateOrderRequest.class
+com\mmqr\mall\entity\Product.class
+com\mmqr\mall\service\OrderService.class
+com\mmqr\mall\entity\CustomerOrder.class

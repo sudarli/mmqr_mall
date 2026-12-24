@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["angular:styles/component:css;5db2cb051f1ddfb3315dc6ce3e868f6a95ecbdb8ecec494788dc8a32100ef79b;D:/ai/Person 2/frontend/src/app/home/home.component.ts"],
+  "sourcesContent": ["\n    .home-page {\n      max-width: 500px;\n      margin: 0 auto;\n      padding: 16px 16px 64px;\n      text-align: center;\n      background: #f5f6fa;\n      min-height: 100vh;\n    }\n    h1 { color: #1565c0; font-size: 24px; margin-bottom: 20px; }\n    .panel {\n      background: #fff;\n      border: 1px solid #e0e0e0;\n      border-radius: 12px;\n      padding: 24px;\n      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);\n    }\n    .muted { color: #757575; font-size: 14px; }\n    .primary {\n      display: inline-block;\n      background: #1565c0;\n      color: #fff;\n      text-decoration: none;\n      border-radius: 8px;\n      padding: 12px 24px;\n      font-size: 15px;\n      font-weight: 600;\n    }\n    .primary:hover { background: #0d47a1; }\n  "],
+  "mappings": ";AACI,CAAC;AACC,aAAW;AACX,UAAQ,EAAE;AACV,WAAS,KAAK,KAAK;AACnB,cAAY;AACZ,cAAY;AACZ,cAAY;AACd;AACA;AAAK,SAAO;AAAS,aAAW;AAAM,iBAAe;AAAM;AAC3D,CAAC;AACC,cAAY;AACZ,UAAQ,IAAI,MAAM;AAClB,iBAAe;AACf,WAAS;AACT,cAAY,EAAE,IAAI,IAAI,KAAK,CAAC,EAAE,CAAC,EAAE,CAAC,EAAE;AACtC;AACA,CAAC;AAAQ,SAAO;AAAS,aAAW;AAAM;AAC1C,CAAC;AACC,WAAS;AACT,cAAY;AACZ,SAAO;AACP,mBAAiB;AACjB,iBAAe;AACf,WAAS,KAAK;AACd,aAAW;AACX,eAAa;AACf;AACA,CAVC,OAUO;AAAS,cAAY;AAAS;",
+  "names": []
+}

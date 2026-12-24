@@ -1,0 +1,29 @@
+<div class="confirm-page">
+  <h1>Confirm Payment</h1>
+
+  <div class="panel" *ngIf="order && !error; else loading">
+    <div class="summary">
+      <div class="line"><span>Product</span><span>{{ order.productName }}</span></div>
+      <div class="line"><span>Amount</span><span>{{ order.amountMmk | mmk }}</span></div>
+      <div class="line"><span>Email</span><span>{{ order.email }}</span></div>
+      <div class="line"><span>Country</span><span>{{ order.country }}</span></div>
+      <div class="line"><span>Method</span><span>MMQR</span></div>
+    </div>
+
+    <div class="actions">
+      <button class="ghost" (click)="cancel()">Cancel</button>
+      <button class="primary" (click)="payWithMmqr()">Pay with MMQR</button>
+    </div>
+  </div>
+
+  <div class="panel" *ngIf="error">
+    <p class="error">{{ error }}</p>
+    <div class="actions">
+      <button class="ghost" (click)="cancel()">Back</button>
+    </div>
+  </div>
+</div>
+
+<ng-template #loading>
+  <p class="loading">Loading order...</p>
+</ng-template>

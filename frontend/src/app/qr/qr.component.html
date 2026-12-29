@@ -17,17 +17,10 @@
       <code>{{ order.qrPayload }}</code>
     </details>
 
-    <p class="notice" *ngIf="paid">Payment confirmed — order is now PAID.</p>
-    <p class="notice-warn" *ngIf="failed">
-      Payment failed. The order was not paid — you can try again or cancel.
-    </p>
     <p class="error" *ngIf="error">{{ error }}</p>
 
     <div class="actions" *ngIf="!paid">
       <button class="ghost" (click)="cancel()" [disabled]="busy">Cancel</button>
-      <button class="danger" (click)="simulateFailure()" [disabled]="busy">
-        Simulate Failed
-      </button>
       <button class="primary" (click)="confirmPayment()" [disabled]="busy">
         {{ busy ? 'Processing...' : 'I have paid — Confirm' }}
       </button>

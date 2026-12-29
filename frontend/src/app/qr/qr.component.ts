@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { OrderService, OrderView } from '../core/order.service';
 import { MmkPipe } from '../core/mmk.pipe';
+import { appConfig } from '../core/app.config';
 
 @Component({
   selector: 'app-qr',
@@ -17,7 +18,6 @@ export class QrComponent implements OnInit {
   busy = false;
   error = '';
   paid = false;
-  failed = false;
   private orderId = 0;
 
   constructor(
@@ -49,7 +49,7 @@ export class QrComponent implements OnInit {
     this.orders.confirm(this.orderId).subscribe({
       next: () => {
         this.busy = false;
-        this.paid = true;
+        this.router.navigate(['/orders', this.orderId, 'success']);
       },
       error: (err) => {
         this.busy = false;
@@ -58,26 +58,15 @@ export class QrComponent implements OnInit {
     });
   }
 
-  simulateFailure(): void {
-    this.busy = true;
-    this.error = '';
-    this.orders.fail(this.orderId).subscribe({
-      next: () => {
-        this.busy = false;
-        this.failed = true;
-      },
-      error: () => {
-        this.busy = false;
-        this.failed = true;
-      },
+  cancel(): void {
+    this.orders.cancel(this.orderId).subscribe({
+      next: () => this.backToMall(),
+      error: () => this.backToMall(),
     });
   }
 
-  cancel(): void {
-    this.orders.cancel(this.orderId).subscribe({
-      next: () => this.router.navigate(['/']),
-      error: () => this.router.navigate(['/']),
-    });
+  backToMall(): void {
+    window.location.href = appConfig.mallAppUrl;
   }
 
   onQrError(): void {

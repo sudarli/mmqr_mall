@@ -4,6 +4,7 @@ com\mmqr\repository\PinDeliveryRepository.class
 com\mmqr\repository\CustomerOrderRepository.class
 com\mmqr\entity\Payment.class
 com\mmqr\entity\CustomerOrder.class
+com\mmqr\config\CorsConfig.class
 com\mmqr\entity\PinDelivery.class
 com\mmqr\repository\PaymentRepository.class
 com\mmqr\api\PaymentController.class

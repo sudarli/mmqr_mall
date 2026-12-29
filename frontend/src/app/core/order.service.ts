@@ -47,6 +47,10 @@ export class OrderService {
     return this.http.post<OrderView>(`${this.base}/${orderId}/payment/confirm`, {});
   }
 
+  confirmWithFailure(orderId: number): Observable<OrderView> {
+    return this.http.post<OrderView>(`${this.base}/${orderId}/payment/confirm?simulateFailure=true`, {});
+  }
+
   fail(orderId: number): Observable<unknown> {
     return this.http.post(`${this.base}/${orderId}/payment/fail`, {});
   }

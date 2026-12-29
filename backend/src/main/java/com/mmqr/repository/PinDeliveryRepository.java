@@ -10,4 +10,5 @@ import java.util.List;
 public interface PinDeliveryRepository extends JpaRepository<PinDelivery, Long> {
 
     List<PinDelivery> findByOrderId(Long orderId);
+    void deleteByOrderId(Long orderId);
 }

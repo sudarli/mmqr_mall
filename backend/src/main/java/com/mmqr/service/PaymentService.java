@@ -97,7 +97,7 @@ public class PaymentService {
         if (simulateFailure) {
             payment.setStatus(Payment.FAILED);
             paymentRepository.save(payment);
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Simulated payment failure");
+            return toView(order, payment);
         }
 
         LocalDateTime now = LocalDateTime.now();
@@ -108,7 +108,8 @@ public class PaymentService {
         order.setStatus("PAID");
         orderRepository.save(order);
 
-        recordPin(orderId);
+        // Week 4: Uncomment to record PIN delivery
+        // recordPin(orderId);
 
         return toView(order, payment);
     }
@@ -133,6 +134,17 @@ public class PaymentService {
         }
         payment.setStatus(Payment.CANCELLED);
         return paymentRepository.save(payment);
+    }
+
+    /** TEMPORARY: Reset order for testing - clears payment and pin records, sets order to DRAFT */
+    @Transactional
+    public void resetOrder(Long orderId) {
+        CustomerOrder order = getOrder(orderId);
+        order.setStatus("DRAFT");
+        orderRepository.save(order);
+
+        paymentRepository.deleteByOrderId(orderId);
+        pinDeliveryRepository.deleteByOrderId(orderId);
     }
 
     public OrderView getOrderView(Long orderId) {
@@ -192,12 +204,12 @@ public class PaymentService {
 
     private String generateDemoPin() {
         String chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-        StringBuilder sb = new StringBuilder("PIN-");
-        for (int i = 0; i < 8; i++) {
-            if (i == 4) {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < 11; i++) {
+            sb.append(chars.charAt(RANDOM.nextInt(chars.length())));
+            if (i == 1 || i == 6) {
                 sb.append('-');
             }
-            sb.append(chars.charAt(RANDOM.nextInt(chars.length())));
         }
         return sb.toString();
     }

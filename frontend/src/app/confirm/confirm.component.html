@@ -6,13 +6,22 @@
       <div class="line"><span>Product</span><span>{{ order.productName }}</span></div>
       <div class="line"><span>Amount</span><span>{{ order.amountMmk | mmk }}</span></div>
       <div class="line"><span>Email</span><span>{{ order.email }}</span></div>
-      <div class="line"><span>Country</span><span>{{ order.country }}</span></div>
+      <div class="line"><span>Country</span><span>Myanmar</span></div>
       <div class="line"><span>Method</span><span>MMQR</span></div>
     </div>
 
+    <p class="notice-warn" *ngIf="failed">
+      Payment failed. The order was not paid — you can try again or cancel.
+    </p>
+
     <div class="actions">
-      <button class="ghost" (click)="cancel()">Cancel</button>
-      <button class="primary" (click)="payWithMmqr()">Pay with MMQR</button>
+      <button class="ghost" (click)="cancel()" [disabled]="busy">Cancel</button>
+      <button class="danger" (click)="simulateFailedPayment()" [disabled]="busy">
+        Simulate Failed Payment
+      </button>
+      <button class="primary" (click)="confirmAndPay()" [disabled]="busy">
+        {{ busy ? 'Processing...' : 'Confirm and Pay' }}
+      </button>
     </div>
   </div>
 

@@ -58,4 +58,11 @@ public class PaymentController {
     public Payment cancel(@PathVariable Long orderId) {
         return paymentService.cancelPayment(orderId);
     }
+
+    /** TEMPORARY: Reset order for testing - clears payment and pin records, sets order to DRAFT */
+    @PostMapping("/{orderId}/reset")
+    public String reset(@PathVariable Long orderId) {
+        paymentService.resetOrder(orderId);
+        return "Order " + orderId + " reset to DRAFT";
+    }
 }

@@ -1,0 +1,33 @@
+<div class="qr-page">
+  <h1>MMQR Payment</h1>
+
+  <div class="panel" *ngIf="order; else loading">
+    <p class="hint">Scan this QR with your MMQR wallet app (demo).</p>
+    <img class="qr-img" *ngIf="!paid" [src]="qrUrl" alt="MMQR payment QR code" (error)="onQrError()" />
+
+    <div class="summary">
+      <div class="line"><span>Order</span><span>#{{ order.orderId }}</span></div>
+      <div class="line"><span>Product</span><span>{{ order.productName }}</span></div>
+      <div class="line"><span>Amount</span><span>{{ order.amountMmk | mmk }}</span></div>
+      <div class="line"><span>Email</span><span>{{ order.email }}</span></div>
+    </div>
+
+    <details class="payload" *ngIf="order.qrPayload">
+      <summary>QR payload</summary>
+      <code>{{ order.qrPayload }}</code>
+    </details>
+
+    <p class="error" *ngIf="error">{{ error }}</p>
+
+    <div class="actions" *ngIf="!paid">
+      <button class="ghost" (click)="cancel()" [disabled]="busy">Cancel</button>
+      <button class="primary" (click)="confirmPayment()" [disabled]="busy">
+        {{ busy ? 'Processing...' : 'I have paid — Confirm' }}
+      </button>
+    </div>
+  </div>
+</div>
+
+<ng-template #loading>
+  <p class="loading">Loading order...</p>
+</ng-template>

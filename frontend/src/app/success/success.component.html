@@ -1,0 +1,33 @@
+<div class="success-page">
+  <div class="panel" *ngIf="order && !error; else loading">
+    <div class="success-icon">
+      <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+        <circle cx="32" cy="32" r="32" fill="#4CAF50"/>
+        <path d="M20 32L28 40L44 24" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <h1>Payment Successful</h1>
+
+    <div class="summary">
+      <div class="line"><span>Product</span><span>{{ order.productName }}</span></div>
+      <div class="line"><span>Amount Paid</span><span>{{ order.amountMmk | mmk }}</span></div>
+      <div class="line"><span>Email</span><span>{{ order.email }}</span></div>
+      <div class="line"><span>Order</span><span>#{{ order.orderId }}</span></div>
+    </div>
+
+    <div class="actions">
+      <button class="primary" (click)="backToMall()">Back to Mall</button>
+    </div>
+  </div>
+
+  <div class="panel" *ngIf="error">
+    <p class="error">{{ error }}</p>
+    <div class="actions">
+      <button class="primary" (click)="backToMall()">Back to Mall</button>
+    </div>
+  </div>
+</div>
+
+<ng-template #loading>
+  <p class="loading">Loading order...</p>
+</ng-template>

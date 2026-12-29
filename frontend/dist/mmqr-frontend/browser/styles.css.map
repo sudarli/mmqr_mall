@@ -1,7 +1,0 @@
-{
-  "version": 3,
-  "sources": ["src/styles.css"],
-  "sourcesContent": ["* {\r\n  box-sizing: border-box;\r\n}\r\n\r\nbody {\r\n  margin: 0;\r\n  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;\r\n  background: #f5f6fa;\r\n  color: #212121;\r\n}\r\n"],
-  "mappings": ";AAAA;AACE,cAAY;AACd;AAEA;AACE,UAAQ;AACR;AAAA,IAAa,UAAU;AAAA,IAAE,MAAM;AAAA,IAAE,SAAS;AAAA,IAAE,KAAK;AAAA,IAAE;AACnD,cAAY;AACZ,SAAO;AACT;",
-  "names": []
-}

@@ -1,0 +1,77 @@
+<div class="detail" *ngIf="product; else loading">
+  <button class="link" (click)="backToMall()">&larr; Back to Mall</button>
+
+  <div class="panel">
+    <div class="product-layout">
+      <div class="product-image">
+        <img [src]="product.image" [alt]="product.name" />
+      </div>
+
+      <div class="product-info">
+        <h1>{{ product.name }}</h1>
+        <p class="cat">{{ product.categoryName }}</p>
+        <p class="desc">{{ product.description }}</p>
+        <p class="price">{{ product.priceMmk | mmk }}</p>
+
+        <div class="row">
+          <label>Country</label>
+          <select [(ngModel)]="country">
+            <option *ngFor="let c of countries" [value]="c">{{ c }}</option>
+          </select>
+        </div>
+
+        <div class="row">
+          <label>Payment Method</label>
+          <span class="method">{{ paymentMethod }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="summary">
+      <h3>Order Summary</h3>
+      <div class="line"><span>Product</span><span>{{ product.name }}</span></div>
+      <div class="line"><span>Country</span><span>{{ country }}</span></div>
+      <div class="line"><span>Payment</span><span>{{ paymentMethod }}</span></div>
+      <div class="line total"><span>Subtotal</span><span>{{ product.priceMmk | mmk }}</span></div>
+    </div>
+
+    <label class="terms">
+      <input type="checkbox" [(ngModel)]="termsAccepted" />
+      I accept the terms and conditions
+    </label>
+
+    <button class="proceed" [disabled]="!termsAccepted || !product.inStock" (click)="openEmailModal()">
+      PROCEED
+    </button>
+    <p class="hint" *ngIf="termsAccepted && product.inStock">
+      Terms accepted —
+    </p>
+    <p class="hint" *ngIf="!product.inStock">This product is out of stock.</p>
+  </div>
+</div>
+
+<!-- Email Modal -->
+<div class="modal-overlay" *ngIf="showEmailModal">
+  <div class="modal">
+    <h2>Enter your email</h2>
+    <p class="modal-helper">Your PIN receipt and order updates will be sent here (demo).</p>
+    <input
+      type="email"
+      class="modal-input"
+      placeholder="you@example.com"
+      [(ngModel)]="emailInput"
+      (keyup.enter)="submitEmail()"
+      [disabled]="isSubmitting"
+    />
+    <p class="modal-error" *ngIf="emailError">{{ emailError }}</p>
+    <div class="modal-buttons">
+      <button class="modal-btn secondary" (click)="closeEmailModal()" [disabled]="isSubmitting">Cancel</button>
+      <button class="modal-btn primary" (click)="submitEmail()" [disabled]="isSubmitting">Submit</button>
+    </div>
+  </div>
+</div>
+
+<ng-template #loading>
+  <p class="loading" *ngIf="!notFound">Loading product...</p>
+  <p class="loading" *ngIf="notFound">Product not found. <button class="link" (click)="backToMall()">Back to Mall</button></p>
+</ng-template>

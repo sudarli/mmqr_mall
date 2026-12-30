@@ -12,10 +12,10 @@
     </parent>
 
     <groupId>com.mmqr</groupId>
-    <artifactId>mmqr-payment</artifactId>
+    <artifactId>mmqr-mall-api</artifactId>
     <version>0.1.0</version>
-    <name>mmqr-payment</name>
-    <description>MMQR payment backend (qr): QR generation, confirm/fail payment, PIN record</description>
+    <name>mmqr-mall-api</name>
+    <description>MMQR mall backend: catalog, products, order creation, QR payment, PIN delivery</description>
 
     <properties>
         <java.version>1.8</java.version>

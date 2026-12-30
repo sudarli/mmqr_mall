@@ -1,5 +1,6 @@
+-- Combined migration for Mall and QR payment tables
 -- Mall tables: category, product, customer_order
--- IF NOT EXISTS / ON CONFLICT keep this safe if tables were created manually.
+-- QR payment tables: payment, pin_delivery
 
 CREATE TABLE IF NOT EXISTS category (
     id   BIGSERIAL PRIMARY KEY,
@@ -26,6 +27,25 @@ CREATE TABLE IF NOT EXISTS customer_order (
     created_at      TIMESTAMP     NOT NULL DEFAULT now()
 );
 
+CREATE TABLE IF NOT EXISTS payment (
+    id          BIGSERIAL PRIMARY KEY,
+    order_id    BIGINT       NOT NULL UNIQUE REFERENCES customer_order (id),
+    qr_payload  VARCHAR(1000),
+    status      VARCHAR(20)  NOT NULL,
+    paid_at     TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS pin_delivery (
+    id          BIGSERIAL PRIMARY KEY,
+    order_id    BIGINT       NOT NULL REFERENCES customer_order (id),
+    channel     VARCHAR(20)  NOT NULL,
+    pin_code    VARCHAR(50)  NOT NULL,
+    status      VARCHAR(20)  NOT NULL,
+    created_at  TIMESTAMP    NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_pin_delivery_order_id ON pin_delivery (order_id);
+
 -- Seed: two categories, five products (one out of stock).
 INSERT INTO category (id, name) VALUES
   (1, 'Game Pin'),
@@ -51,5 +71,11 @@ BEGIN
   END IF;
   IF EXISTS (SELECT 1 FROM pg_class WHERE relname = 'customer_order_id_seq') THEN
     PERFORM setval('customer_order_id_seq', GREATEST((SELECT MAX(id) FROM customer_order), 1));
+  END IF;
+  IF EXISTS (SELECT 1 FROM pg_class WHERE relname = 'payment_id_seq') THEN
+    PERFORM setval('payment_id_seq', GREATEST((SELECT MAX(id) FROM payment), 1));
+  END IF;
+  IF EXISTS (SELECT 1 FROM pg_class WHERE relname = 'pin_delivery_id_seq') THEN
+    PERFORM setval('pin_delivery_id_seq', GREATEST((SELECT MAX(id) FROM pin_delivery), 1));
   END IF;
 END $$;

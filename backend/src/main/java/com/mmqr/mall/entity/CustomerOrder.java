@@ -60,6 +60,10 @@ public class CustomerOrder {
         this.product = product;
     }
 
+    public Long getProductId() {
+        return product != null ? product.getId() : null;
+    }
+
     public BigDecimal getAmountMmk() {
         return amountMmk;
     }

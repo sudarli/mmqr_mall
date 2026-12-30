@@ -5,14 +5,14 @@ import com.google.zxing.client.j2se.MatrixToImageWriter;
 import com.google.zxing.common.BitMatrix;
 import com.google.zxing.qrcode.QRCodeWriter;
 import com.mmqr.dto.OrderView;
-import com.mmqr.entity.CustomerOrder;
 import com.mmqr.entity.Payment;
 import com.mmqr.entity.PinDelivery;
-import com.mmqr.entity.Product;
-import com.mmqr.repository.CustomerOrderRepository;
+import com.mmqr.mall.entity.CustomerOrder;
+import com.mmqr.mall.entity.Product;
+import com.mmqr.mall.repository.CustomerOrderRepository;
+import com.mmqr.mall.repository.ProductRepository;
 import com.mmqr.repository.PaymentRepository;
 import com.mmqr.repository.PinDeliveryRepository;
-import com.mmqr.repository.ProductRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -162,9 +162,7 @@ public class PaymentService {
         OrderView view = new OrderView();
         view.setOrderId(order.getId());
         view.setProductId(order.getProductId());
-        view.setProductName(productRepository.findById(order.getProductId())
-                .map(Product::getName)
-                .orElse("Product #" + order.getProductId()));
+        view.setProductName(order.getProduct() != null ? order.getProduct().getName() : "Product #" + order.getProductId());
         view.setAmountMmk(order.getAmountMmk());
         view.setEmail(order.getEmail());
         view.setCountry(order.getCountry());
